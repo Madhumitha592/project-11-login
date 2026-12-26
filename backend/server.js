@@ -14,6 +14,10 @@ const mockUser = {
   name: "Madhumitha"
 };
 
+app.get("/", (req, res) => {
+  res.send("Login Backend API is Running Successfully!");
+});
+
 app.post("/api/login", (req, res) => {
   const { email, password } = req.body || {};
   if (!email || !password) {
