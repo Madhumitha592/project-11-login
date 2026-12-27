@@ -8,7 +8,10 @@ const allowedOrigins = [
   "https://frontend-rho-orcin-14.vercel.app"
 ];
 app.use(cors({
-  origin: allowedOrigins
+  origin: allowedOrigins,
+  methods:["GET", "POST","OPTIONS"],
+    allowedHeaders:
+    ["Content-Type"]
 }));
 app.use(express.json());
 
