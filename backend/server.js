@@ -5,13 +5,13 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   "http://localhost:3000",
+  "https://project-11-login.vercel.app",
   "https://frontend-rho-orcin-14.vercel.app"
 ];
 app.use(cors({
   origin: allowedOrigins,
   methods:["GET", "POST","OPTIONS"],
-    allowedHeaders:
-    ["Content-Type"]
+    allowedHeaders: ["Content-Type"]
 }));
 app.use(express.json());
 
