@@ -3,8 +3,12 @@ const cors = require("cors");
 require("dotenv").config();
 const app = express();
 const PORT = process.env.PORT || 5000;
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://frontend-rho-orcin-14.vercel.app"
+];
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:3000"
+  origin: allowedOrigins
 }));
 app.use(express.json());
 

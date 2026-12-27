@@ -49,10 +49,13 @@ function Login() {
     }
 
     setLoading(true);
+    const API_URL = process.env.REACT_APP_API_URL;
+
+    console.log("API URL:", API_URL);
 
     try {
   const response = await axios.post(
-  `${process.env.REACT_APP_API_URL}/api/login`,
+  `${API_URL}/api/login`,
   {
     email: email.trim(),
     password
@@ -76,19 +79,19 @@ function Login() {
         setLoading(false);
       }
     } catch (error) {
-      if (error.response) {
-        setMessage(
-          error.response.data.message || "Login failed."
-        );
-      } else {
-        setMessage(
-          "Unable to connect to the server. Please try again."
-        );
-      }
+  console.error("Login Error:", error);
+  console.error("Error Message:", error.message);
+  console.error("Error Response:", error.response);
 
-      setMessageType("error");
-      setLoading(false);
-    }
+  setMessage(
+    error.response?.data?.message ||
+    error.message ||
+    "Unable to connect to server."
+  );
+
+  setMessageType("error");
+  setLoading(false);
+}
   };
 
   return (
